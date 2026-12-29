@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>播放列表管理 · Bili Skip Self</title>
+    <link rel="stylesheet" href="playlists.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>播放列表管理</h1>
+          <p class="subtitle">
+            统一管理所有播放列表：添加视频、改名、删除、排序、移除条目，以及从这里开始播放。
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="open-settings" class="btn" type="button">打开设置</button>
+          <button id="refresh" class="btn primary" type="button">刷新</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="card sidebar">
+          <div class="sidebar-head">
+            <h2>播放列表</h2>
+            <span id="playlist-count" class="muted"></span>
+          </div>
+          <div id="playlist-list" class="playlist-list"></div>
+          <div id="sidebar-empty" class="empty" hidden>
+            暂无播放列表。在右侧输入视频链接即可创建第一个列表。
+          </div>
+        </aside>
+
+        <section class="card main-card">
+          <div id="selected-header" class="selected-header" hidden>
+            <div class="selected-title">
+              <h2 id="selected-name"></h2>
+              <div id="selected-meta" class="muted"></div>
+            </div>
+            <div class="actions">
+              <button id="play-first" class="btn primary" type="button">▶ 从头播放</button>
+              <button id="rename" class="btn" type="button">改名</button>
+              <button id="delete" class="btn danger" type="button">删除列表</button>
+            </div>
+          </div>
+
+          <div id="no-selection" class="empty" hidden>
+            请选择左侧的播放列表，或者在下面添加第一个视频。
+          </div>
+
+          <form id="add-form" class="add-form">
+            <label class="add-field grow">
+              <span>视频链接或 BV 号</span>
+              <input
+                id="video-url"
+                type="text"
+                autocomplete="off"
+                placeholder="https://www.bilibili.com/video/BV... 或 BV..."
+              />
+            </label>
+            <label class="add-field target">
+              <span>加入列表</span>
+              <select id="target-select"></select>
+            </label>
+            <label id="new-name-field" class="add-field new-name" hidden>
+              <span>新列表名称</span>
+              <input id="new-name" type="text" maxlength="40" placeholder="例如：待看" />
+            </label>
+            <button id="add-btn" class="btn primary add-btn" type="submit">添加视频</button>
+          </form>
+
+          <div id="status" class="status" role="status"></div>
+          <div id="items" class="items"></div>
+          <div id="items-empty" class="empty" hidden>这个播放列表是空的。</div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="../../dist/playlists.js"></script>
+  </body>
+</html>

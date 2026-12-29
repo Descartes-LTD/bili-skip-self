@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Bili Skip Self",
+  "version": "1.0.0",
+  "description": "自用：跳过 B 站 UP 主植入广告，并支持搜索结果页自定义播放列表连续播放。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.bilibili.com/*",
+    "https://www.bilibili.com/*",
+    "https://search.bilibili.com/*",
+    "https://space.bilibili.com/*",
+    "https://api.deepseek.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "dist/bili-background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://search.bilibili.com/*",
+        "https://space.bilibili.com/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "action": {
+    "default_title": "Bili Skip Self",
+    "default_popup": "dist/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "playlist-next": {
+      "description": "播放列表：下一首"
+    },
+    "playlist-prev": {
+      "description": "播放列表：上一首"
+    },
+    "playlist-stop": {
+      "description": "播放列表：停止连播"
+    },
+    "playlist-toggle": {
+      "description": "播放列表：播放/暂停"
+    }
+  }
+}

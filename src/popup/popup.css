@@ -1,0 +1,247 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  background: #12141a;
+  color: #eceef4;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.popup {
+  padding: 12px 14px 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00a1d6;
+  box-shadow: 0 0 0 3px rgba(0, 161, 214, 0.18);
+}
+
+.subtitle {
+  color: #8f96a3;
+  font-size: 11px;
+}
+
+.content {
+  padding: 12px 0 4px;
+  min-height: 96px;
+}
+
+.loading,
+.muted {
+  color: #8f96a3;
+  font-size: 12px;
+}
+
+.playing-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.playlist-name {
+  color: #9bdfff;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress {
+  flex: 0 0 auto;
+  color: #c9d0dc;
+  font-size: 12px;
+}
+
+.current-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.next-title {
+  margin-top: 5px;
+  color: #8f96a3;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #eef0f6;
+  border-radius: 8px;
+  height: 34px;
+  padding: 0 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn.primary {
+  background: #008fc0;
+  border-color: #19a7d8;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #00a1d6;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.secondary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.btn.stop {
+  border-color: rgba(255, 154, 154, 0.35);
+  color: #ffb3b3;
+  background: rgba(255, 90, 90, 0.08);
+  height: 30px;
+  font-weight: 500;
+}
+
+.btn.stop:hover {
+  background: rgba(255, 90, 90, 0.16);
+}
+
+.member-title {
+  color: #c9d0dc;
+  margin-bottom: 8px;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  height: auto;
+  padding: 8px 10px;
+  white-space: normal;
+}
+
+.member-btn .name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-btn .go {
+  flex: 0 0 auto;
+  color: #9bdfff;
+  font-size: 12px;
+}
+
+.error {
+  color: #ff9a9a;
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.link-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #9bdfff;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.shortcuts {
+  color: #798191;
+  font-size: 10px;
+  text-align: right;
+  line-height: 1.4;
+  max-width: 200px;
+}

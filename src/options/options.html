@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bili Skip Self 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>Bili Skip Self</h1>
+          <p class="subtitle">
+            自用：通过弹幕预筛、局部音频转写和 LLM 校验识别 UP 主植入广告，播放到广告段时自动跳过。
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="open-playlists" class="btn" type="button">播放列表管理</button>
+          <span class="badge">V1 · 弹幕 + 音频</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>基本</h2>
+        <label class="check">
+          <input id="enabled" type="checkbox" />
+          <span>启用扩展</span>
+        </label>
+        <label class="check">
+          <input id="auto-skip" type="checkbox" />
+          <span>自动跳过识别出的广告段</span>
+        </label>
+        <label class="check">
+          <input id="auto-web-fullscreen" type="checkbox" />
+          <span>播放视频时自动进入网页全屏</span>
+        </label>
+        <label class="check">
+          <input id="skip-on-manual-seek" type="checkbox" />
+          <span>用户手动拖进广告段时也自动跳过</span>
+        </label>
+        <label class="check">
+          <input id="pause-until-detected" type="checkbox" />
+          <span>检测完成前暂停视频（广告在开头时更容易跳过）</span>
+        </label>
+        <label class="check">
+          <input id="show-toast" type="checkbox" />
+          <span>跳过后显示提示条（可撤销 / 标记“不是广告”）</span>
+        </label>
+
+        <div class="grid two">
+          <label class="field">
+            <span>最低置信度（0–1）</span>
+            <input id="min-confidence" type="number" min="0" max="1" step="0.05" />
+            <small>低于该值的片段不会自动跳过。默认 0.7。</small>
+          </label>
+          <label class="field">
+            <span>最短广告时长（秒）</span>
+            <input id="min-ad-seconds" type="number" min="1" max="600" step="1" />
+            <small>过滤过短的误识别片段。默认 5 秒。</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>本地转写服务（helper）</h2>
+        <p class="hint">
+          helper 在 <code>127.0.0.1</code> 上下载当前视频的纯音轨，用 Whisper 转写后返回带时间戳的文本。
+          它不依赖 AI 字幕、弹幕开关或播放器是否静音。
+        </p>
+        <div class="grid two">
+          <label class="field">
+            <span>服务地址</span>
+            <input id="helper-url" type="url" placeholder="http://127.0.0.1:8765" />
+          </label>
+          <label class="field">
+            <span>访问令牌（可选）</span>
+            <input id="helper-token" type="password" autocomplete="off" placeholder="与 helper 的 HELPER_TOKEN 一致" />
+          </label>
+          <label class="field">
+            <span>转写超时（秒）</span>
+            <input id="detection-timeout" type="number" min="10" max="600" step="10" />
+            <small>下载音轨 + 转写的总超时，默认 180 秒；CPU 转长视频时可调大。</small>
+          </label>
+        </div>
+        <div class="row">
+          <button id="test-helper" class="btn" type="button">测试本地服务</button>
+          <span id="helper-status" class="status"></span>
+        </div>
+        <p class="hint code-hint">
+          启动方式：<code>cd helper</code> → <code>python -m uvicorn app:app --host 127.0.0.1 --port 8765</code>
+          （首次需按 <code>helper/README.md</code> 安装依赖和模型）
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>LLM 识别</h2>
+        <div class="grid two">
+          <label class="field">
+            <span>提供商</span>
+            <select id="llm-provider">
+              <option value="deepseek">DeepSeek API</option>
+              <option value="ollama">本地 Ollama</option>
+              <option value="custom">OpenAI 兼容接口</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>模型名称</span>
+            <input id="llm-model" type="text" placeholder="deepseek-chat / qwen2.5:7b" />
+          </label>
+          <label class="field">
+            <span>接口地址（Base URL）</span>
+            <input id="llm-base-url" type="url" placeholder="https://api.deepseek.com" />
+          </label>
+          <label class="field">
+            <span>API Key</span>
+            <input id="llm-api-key" type="password" autocomplete="off" placeholder="仅保存在本机扩展存储" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="test-llm" class="btn" type="button">测试 LLM 连接</button>
+          <span id="llm-status" class="status"></span>
+        </div>
+        <p class="hint">
+          DeepSeek：地址 <code>https://api.deepseek.com</code>，模型 <code>deepseek-chat</code>。
+          Ollama：地址 <code>http://127.0.0.1:11434</code>，模型例如 <code>qwen2.5:7b</code>（需先
+          <code>ollama pull</code>）。API Key 只保存在本机，不参与 Chrome 同步。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>缓存</h2>
+        <p class="hint">
+          识别结果按视频分 P 缓存在本机。更改 LLM 提供商/模型/地址后旧缓存会自动失效；也可以手动清空。
+        </p>
+        <div class="row">
+          <button id="clear-cache" class="btn danger" type="button">清空识别缓存</button>
+          <span id="cache-status" class="status"></span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="save" class="btn primary" type="button">保存设置</button>
+        <span id="save-status" class="status"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="../../dist/options.js"></script>
+  </body>
+</html>

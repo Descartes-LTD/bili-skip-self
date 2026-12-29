@@ -1,0 +1,21 @@
+{
+  "name": "bili-skip-self",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-use Chrome extension for Bilibili: skip in-video sponsor segments and manage custom continuous playlists.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/time.test.mjs tests/detection.test.mjs tests/danmaku.test.mjs tests/skip-core.test.mjs tests/playlist.test.mjs",
+    "check": "npm run build && npm test",
+    "icons": "node scripts/make-icons.mjs",
+    "smoke": "node scripts/smoke-chrome.mjs",
+    "smoke:e2e": "node scripts/smoke-e2e.mjs",
+    "smoke:playlist": "node scripts/smoke-playlist.mjs",
+    "smoke:playlist-add": "node scripts/smoke-playlist-add.mjs",
+    "smoke:playlists": "node scripts/smoke-playlists-page.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

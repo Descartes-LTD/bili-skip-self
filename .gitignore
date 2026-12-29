@@ -1,0 +1,16 @@
+node_modules/
+dist/
+helper/.venv/
+helper/cache/
+helper/helper.out.log
+helper/helper.err.log
+helper/helper.pid
+helper/test-speech.wav
+helper/__pycache__/
+helper/*.pyc
+.env
+*.lnk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bili Skip Self</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand"><span class="dot"></span>Bili Skip Self</div>
+        <div class="subtitle">播放列表控制</div>
+      </header>
+      <section id="content" class="content">
+        <div class="loading">正在读取播放列表…</div>
+      </section>
+      <footer class="footer">
+        <div class="footer-links">
+          <button id="manage" class="link-btn" type="button">管理播放列表</button>
+          <button id="settings" class="link-btn" type="button">打开设置</button>
+        </div>
+        <span id="shortcuts" class="shortcuts"></span>
+      </footer>
+    </main>
+    <script type="module" src="../../dist/popup.js"></script>
+  </body>
+</html>
